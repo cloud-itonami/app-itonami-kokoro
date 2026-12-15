@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kokoro-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKokoro",
+  "ontologySha256": "673a6d02c43c150d6b663226fd7fb5fc0a3c0152cc08c4a272979c8e2aa63704",
+  "ontologyMetadataSha256": "a5d4b1e57cf1d5aba1c0abdcceca8ab0e749bbcb4c9ef2abf3c975600a3be8d9",
+  "sdkTreeSha256": "c4f890182d3cbef9c34269bb167b8cd72cca9323dd9ca92595f40ee9fb66cdd6",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "baf928c25956fabd3477ace82b5c48c0e1857a93c03a18bd9298bdb44227ca63"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "18700aab5a6af1717809f13ae85c6f560064ffe5b35e95e9081e557750a33d24"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5530ae5dbda452460dec916d93d91861648a9d214cef8d2855dc8be28ffefce4"
+    },
+    {
+      "path": "sdk/ontology/actions/completeGriefSession.ts",
+      "sha256": "6853d963b5f915e76349c10a6edc64043f21c7dba804c5253351f93464429e4f"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateCrisisEvent.ts",
+      "sha256": "89ae4373f72f930a494839fb8abeba80c6ea8b9a7351c3bbb31ba29a67ba51d9"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateReferralPathway.ts",
+      "sha256": "82b334e8b9b67b3fff0522ca254f66d303cfe9fa6e92feae3da1a121ad1ff82e"
+    },
+    {
+      "path": "sdk/ontology/actions/openSupportCircle.ts",
+      "sha256": "61cdf3a2bc159d2fb8f9b5f8b9ac2a660dc22261f56af7b7efe4bad76459c477"
+    },
+    {
+      "path": "sdk/ontology/actions/verifySupportLine.ts",
+      "sha256": "75f8d27be58842d1a1e43ae5dcc46bcfa66bbb7c5cd3158594fe32ef5b0a8608"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "bfa7f2a934c2ae16f6d00b292e4aab2bb18d57e7a30d8439300468ce42954716"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9b51bc313ef406d471fc7c34c356f007cd140d7253243cbed0bc9564f1964783"
+    },
+    {
+      "path": "sdk/ontology/objects/AcuteCrisisEscalation.ts",
+      "sha256": "075a9a914f7b82d485fd0b67abe48dae537d4c55bf72ca3531dd22cc9f65da9e"
+    },
+    {
+      "path": "sdk/ontology/objects/ChronicContinuityRecord.ts",
+      "sha256": "af6d70364022cb20a9ce1158b2c6ed3f93e7280bd84819041a122012e60a23ab"
+    },
+    {
+      "path": "sdk/ontology/objects/GriefSupportSession.ts",
+      "sha256": "1af732ec70a0213401c5ac5b67c6322da6c3bb3cdd8f6499c549da82a5259bc0"
+    },
+    {
+      "path": "sdk/ontology/objects/PeerSupportCircle.ts",
+      "sha256": "525fed65cb9ff272de17e22f743fcea506fae030acab8d1649eadba1c975b61b"
+    },
+    {
+      "path": "sdk/ontology/objects/ReferralPathway.ts",
+      "sha256": "399b499420cda6ee055468bc4ac8cafd1db90d18684352abaa57b9f85715063c"
+    },
+    {
+      "path": "sdk/ontology/objects/SupportLine.ts",
+      "sha256": "ebda6548f84e18c0e517f80fb12a107d85b7067788dbf601d8da28f1887c06c0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

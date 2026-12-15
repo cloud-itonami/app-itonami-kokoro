@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kokoro
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kokorosupportsubstrate.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kokoro")
+  (:iri-base "https://itonami.cloud/ns/kokoro-support-substrate#")
+
+  (class :kokoro-support-substrate/PeerSupportCircle
+    (:extends [:kotoba/Resource])
+    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
+    (:primary-key :kokoro-support-substrate/entityId)
+    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/circleName :kokoro-support-substrate/generationSpan :kokoro-support-substrate/isActive :kokoro-support-substrate/lastMeetingAt])
+    (:invariant "A GriefSupportSession must transition through musubi TIGHT states and cannot be marked completed without passing the charter gate.")
+    (:meaning "Grief support lifecycle governance"))
+
+  (class :kokoro-support-substrate/GriefSupportSession
+    (:extends [:kotoba/Resource])
+    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
+    (:primary-key :kokoro-support-substrate/entityId)
+    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/sessionTitle :kokoro-support-substrate/participantCount :kokoro-support-substrate/isCompleted :kokoro-support-substrate/completedAt])
+    (:invariant "A ChronicContinuityRecord must maintain reviewIntervalDays > 0 and cannot have isOptIn set to false after any review has occurred.")
+    (:meaning "Chronic care pathway governance"))
+
+  (class :kokoro-support-substrate/ChronicContinuityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
+    (:primary-key :kokoro-support-substrate/entityId)
+    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/carePathway :kokoro-support-substrate/reviewIntervalDays :kokoro-support-substrate/isOptIn :kokoro-support-substrate/lastReviewAt])
+    (:invariant "An AcuteCrisisEscalation with severityLevel >= 5 must have a linked ReferralPathway created within the same transaction.")
+    (:meaning "Acute crisis escalation governance"))
+
+  (class :kokoro-support-substrate/AcuteCrisisEscalation
+    (:extends [:kotoba/Resource])
+    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
+    (:primary-key :kokoro-support-substrate/entityId)
+    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/triggerKeyword :kokoro-support-substrate/severityLevel :kokoro-support-substrate/isResolved :kokoro-support-substrate/escalatedAt])
+    (:invariant "A ReferralPathway with isPublicFund true must reference an externalOrgId that is present in the verified SupportLine registry.")
+    (:meaning "Counseling referral governance"))
+
+  (class :kokoro-support-substrate/ReferralPathway
+    (:extends [:kotoba/Resource])
+    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
+    (:primary-key :kokoro-support-substrate/entityId)
+    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/referralType :kokoro-support-substrate/externalOrgId :kokoro-support-substrate/isPublicFund :kokoro-support-substrate/initiatedAt])
+    (:invariant "A SupportLine cannot be linked to a ReferralPathway unless isVerified is true.")
+    (:meaning "Support line registry governance"))
+
+  (class :kokoro-support-substrate/SupportLine
+    (:extends [:kotoba/Resource])
+    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
+    (:primary-key :kokoro-support-substrate/entityId)
+    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/lineName :kokoro-support-substrate/contactNumber :kokoro-support-substrate/isVerified :kokoro-support-substrate/registeredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered support line entry seeded from the registry for crisis and chronic care contact."))
+
+  (relation :kokoro-support-substrate/circleSessions
+    (:from :kokoro-support-substrate/PeerSupportCircle)
+    (:to :kokoro-support-substrate/GriefSupportSession)
+    (:foreign-key :kokoro-support-substrate/entityId))
+
+  (relation :kokoro-support-substrate/continuityEscalations
+    (:from :kokoro-support-substrate/ChronicContinuityRecord)
+    (:to :kokoro-support-substrate/AcuteCrisisEscalation)
+    (:foreign-key :kokoro-support-substrate/entityId))
+
+  (relation :kokoro-support-substrate/crisisReferrals
+    (:from :kokoro-support-substrate/AcuteCrisisEscalation)
+    (:to :kokoro-support-substrate/ReferralPathway)
+    (:foreign-key :kokoro-support-substrate/entityId))
+
+  (relation :kokoro-support-substrate/pathwaySupportLines
+    (:from :kokoro-support-substrate/ReferralPathway)
+    (:to :kokoro-support-substrate/SupportLine)
+    (:foreign-key :kokoro-support-substrate/entityId))
+
+  (relation :kokoro-support-substrate/circleContinuity
+    (:from :kokoro-support-substrate/PeerSupportCircle)
+    (:to :kokoro-support-substrate/ChronicContinuityRecord)
+    (:foreign-key :kokoro-support-substrate/entityId))
+
+  (action :kokoro-support-substrate/open-support-circle
+    (:target :kokoro-support-substrate/PeerSupportCircle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and activates a new peer support circle within the kokoro substrate."))
+
+  (action :kokoro-support-substrate/complete-grief-session
+    (:target :kokoro-support-substrate/GriefSupportSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a grief support session as completed under the musubi TIGHT protocol."))
+
+  (action :kokoro-support-substrate/escalate-crisis-event
+    (:target :kokoro-support-substrate/AcuteCrisisEscalation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a G5 acute crisis escalation based on trigger keyword detection."))
+
+  (action :kokoro-support-substrate/initiate-referral-pathway
+    (:target :kokoro-support-substrate/ReferralPathway)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a counseling referral to an external licensed practitioner via the chigiri pattern."))
+
+  (action :kokoro-support-substrate/verify-support-line
+    (:target :kokoro-support-substrate/SupportLine)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a registered support line as verified in the registry."))
+
+)
