@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kokoro
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kokoromentalhealthsupport.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kokoro")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 9474)
+    (:md/sha256 "e55f1a30f2941bfb1c69c9c4fa268d8e6824e1bebc34cf772943eb0f091d0e78"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1665)
+    (:md/sha256 "cf7061208ebffb28047cd435bf6af07adec80da10a7435107261fa8de73d9352"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6942)
+    (:md/sha256 "f408bbc3308a887518f6cb80badde5e46278d5ba2a6255566ced86d8ea0252ac"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "registry/VERIFICATION.md")
+    (:md/role :doc)
+    (:md/bytes 8183)
+    (:md/sha256 "9a8dd77b71b5db98b32d189dc0a9397cdabe117c5c040b40685f6c398c76be24"))
+
+)

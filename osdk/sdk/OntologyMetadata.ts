@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/kokoro-support-substrate-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/kokoro-mental-health-support-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-kokoro-v1';
 /**

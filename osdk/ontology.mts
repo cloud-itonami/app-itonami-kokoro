@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kokoro under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,24 @@ export const objPeerSupportCircle = defineObject({
   apiName: "PeerSupportCircle",
   displayName: "Peer Support Circle",
   pluralDisplayName: "Peer Support Circles",
-  description: "A community-discerned multi-generational peer support group within the kokoro substrate.",
+  description: "Community-discerned multi-generational peer support group convened under hagukumi actor governance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     circleName: str(),
-    generationSpan: int(),
+    facilitatorId: str(),
+    maxParticipants: int(),
     isActive: bool(),
-    lastMeetingAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastSessionAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,20 +155,25 @@ export const objGriefSupportSession = defineObject({
   apiName: "GriefSupportSession",
   displayName: "Grief Support Session",
   pluralDisplayName: "Grief Support Sessions",
-  description: "A post-funeral grief support session governed by the musubi TIGHT protocol.",
+  description: "Post-funeral grief support session governed under musubi TIGHT actor protocol.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     sessionTitle: str(),
-    participantCount: int(),
+    deceasedRelation: str(),
+    sessionDurationMinutes: int(),
     isCompleted: bool(),
+    scheduledAt: ts(),
     completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,20 +183,25 @@ export const objChronicContinuityRecord = defineObject({
   apiName: "ChronicContinuityRecord",
   displayName: "Chronic Continuity Record",
   pluralDisplayName: "Chronic Continuity Records",
-  description: "A longitudinal record tracking chronic mental health continuity under the iyashi cross-actor TIGHT protocol.",
+  description: "Longitudinal chronic mental health continuity record maintained under iyashi cross-actor TIGHT governance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    carePathway: str(),
-    reviewIntervalDays: int(),
-    isOptIn: bool(),
+    carePlanSummary: str(),
+    reviewFrequencyDays: int(),
+    isStable: bool(),
     lastReviewAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    nextReviewAt: ts(),
+    riskLevel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,20 +211,25 @@ export const objAcuteCrisisEscalation = defineObject({
   apiName: "AcuteCrisisEscalation",
   displayName: "Acute Crisis Escalation",
   pluralDisplayName: "Acute Crisis Escalations",
-  description: "An emergency escalation event triggered by mitate G5 crisis keywords.",
+  description: "Emergency escalation event triggered under mitate G5 crisis keyword protocol.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    triggerKeyword: str(),
-    severityLevel: int(),
-    isResolved: bool(),
+    crisisType: str(),
+    severityScore: dbl(),
+    isEscalated: bool(),
+    reportedAt: ts(),
     escalatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    resolvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,20 +239,25 @@ export const objReferralPathway = defineObject({
   apiName: "ReferralPathway",
   displayName: "Referral Pathway",
   pluralDisplayName: "Referral Pathways",
-  description: "A counseling referral pathway connecting to external licensed practitioners via the chigiri UPL-equivalent pattern.",
+  description: "External licensed counselor referral pathway governed under chigiri L5 + UPL-equivalent protocol.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    referralType: str(),
-    externalOrgId: str(),
-    isPublicFund: bool(),
+    referralDestination: str(),
+    referralReason: str(),
+    isCompleted: bool(),
     initiatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    completedAt: ts(),
+    followUpRequired: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,7 +267,7 @@ export const objSupportLine = defineObject({
   apiName: "SupportLine",
   displayName: "Support Line",
   pluralDisplayName: "Support Lines",
-  description: "A registered support line entry seeded from the registry for crisis and chronic care contact.",
+  description: "Verified support line entry in the kokoro registry for crisis and chronic care contact.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -208,11 +276,16 @@ export const objSupportLine = defineObject({
     lineName: str(),
     contactNumber: str(),
     isVerified: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    coverageRegion: str(),
+    verifiedAt: ts(),
+    operatingHours: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -223,97 +296,97 @@ export const linkCircleSessions = defineLink({
   one: {
     object: objPeerSupportCircle,
     metadata: {
-      apiName: "griefSessions",
-      displayName: "griefSessions",
-      pluralDisplayName: "griefSessions",
+      apiName: "sessions",
+      displayName: "sessions",
+      pluralDisplayName: "sessions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objGriefSupportSession,
     metadata: {
-      apiName: "hostingCircle",
-      displayName: "hostingCircle",
-      pluralDisplayName: "hostingCircle",
+      apiName: "circle",
+      displayName: "circle",
+      pluralDisplayName: "circle",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkContinuityEscalations = defineLink({
-  apiName: "continuityEscalations",
+export const linkChronicReferral = defineLink({
+  apiName: "chronicReferral",
   one: {
     object: objChronicContinuityRecord,
     metadata: {
-      apiName: "escalationEvents",
-      displayName: "escalationEvents",
-      pluralDisplayName: "escalationEvents",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objAcuteCrisisEscalation,
-    metadata: {
-      apiName: "continuityRecord",
-      displayName: "continuityRecord",
-      pluralDisplayName: "continuityRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCrisisReferrals = defineLink({
-  apiName: "crisisReferrals",
-  one: {
-    object: objAcuteCrisisEscalation,
-    metadata: {
-      apiName: "referralPathways",
-      displayName: "referralPathways",
-      pluralDisplayName: "referralPathways",
+      apiName: "referrals",
+      displayName: "referrals",
+      pluralDisplayName: "referrals",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objReferralPathway,
     metadata: {
-      apiName: "escalationEvent",
-      displayName: "escalationEvent",
-      pluralDisplayName: "escalationEvent",
+      apiName: "chronicRecord",
+      displayName: "chronicRecord",
+      pluralDisplayName: "chronicRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPathwaySupportLines = defineLink({
-  apiName: "pathwaySupportLines",
+export const linkCrisisEscalationToReferral = defineLink({
+  apiName: "crisisEscalationToReferral",
   one: {
-    object: objReferralPathway,
+    object: objAcuteCrisisEscalation,
     metadata: {
-      apiName: "supportLines",
-      displayName: "supportLines",
-      pluralDisplayName: "supportLines",
+      apiName: "referrals",
+      displayName: "referrals",
+      pluralDisplayName: "referrals",
       visibility: "NORMAL",
     },
   },
   toMany: {
+    object: objReferralPathway,
+    metadata: {
+      apiName: "escalation",
+      displayName: "escalation",
+      pluralDisplayName: "escalation",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSupportLineForCrisis = defineLink({
+  apiName: "supportLineForCrisis",
+  one: {
     object: objSupportLine,
     metadata: {
-      apiName: "referralPathway",
-      displayName: "referralPathway",
-      pluralDisplayName: "referralPathway",
+      apiName: "escalations",
+      displayName: "escalations",
+      pluralDisplayName: "escalations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAcuteCrisisEscalation,
+    metadata: {
+      apiName: "supportLine",
+      displayName: "supportLine",
+      pluralDisplayName: "supportLine",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCircleContinuity = defineLink({
-  apiName: "circleContinuity",
+export const linkSupportLineForChronic = defineLink({
+  apiName: "supportLineForChronic",
   one: {
-    object: objPeerSupportCircle,
+    object: objSupportLine,
     metadata: {
       apiName: "continuityRecords",
       displayName: "continuityRecords",
@@ -324,26 +397,72 @@ export const linkCircleContinuity = defineLink({
   toMany: {
     object: objChronicContinuityRecord,
     metadata: {
-      apiName: "supportingCircle",
-      displayName: "supportingCircle",
-      pluralDisplayName: "supportingCircle",
+      apiName: "supportLine",
+      displayName: "supportLine",
+      pluralDisplayName: "supportLine",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kokoroMentalHealthSupportToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kokoroMentalHealthSupportGovernedRecords",
+      displayName: "kokoroMentalHealthSupportGovernedRecords",
+      pluralDisplayName: "kokoroMentalHealthSupportGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPeerSupportCircle,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kokoroMentalHealthSupportToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kokoroMentalHealthSupportDomainItems",
+      displayName: "kokoroMentalHealthSupportDomainItems",
+      pluralDisplayName: "kokoroMentalHealthSupportDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPeerSupportCircle,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionOpenSupportCircle = defineCreateObjectAction({
   objectType: objPeerSupportCircle,
   apiName: "open-support-circle",
   displayName: "Open Support Circle",
-  description: "Creates and activates a new peer support circle within the kokoro substrate.",
+  description: "Establishes a new peer support circle under hagukumi governance with facilitator assignment and participant capacity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     circleName: reqStr(),
-    generationSpan: reqInt(),
-    isActive: reqBool(),
+    facilitatorId: reqStr(),
+    maxParticipants: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,13 +475,13 @@ export const actionCompleteGriefSession = defineCreateObjectAction({
   objectType: objGriefSupportSession,
   apiName: "complete-grief-session",
   displayName: "Complete Grief Session",
-  description: "Marks a grief support session as completed under the musubi TIGHT protocol.",
+  description: "Marks a grief support session as completed under musubi TIGHT protocol and records completion timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sessionTitle: reqStr(),
-    participantCount: reqInt(),
-    isCompleted: reqBool(),
+    deceasedRelation: reqStr(),
+    sessionDurationMinutes: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -375,13 +494,13 @@ export const actionEscalateCrisisEvent = defineCreateObjectAction({
   objectType: objAcuteCrisisEscalation,
   apiName: "escalate-crisis-event",
   displayName: "Escalate Crisis Event",
-  description: "Initiates a G5 acute crisis escalation based on trigger keyword detection.",
+  description: "Triggers mitate G5 emergency escalation for an acute crisis event and records escalation timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    triggerKeyword: reqStr(),
-    severityLevel: reqInt(),
-    isResolved: reqBool(),
+    crisisType: reqStr(),
+    severityScore: reqDbl(),
+    isEscalated: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,13 +513,13 @@ export const actionInitiateReferralPathway = defineCreateObjectAction({
   objectType: objReferralPathway,
   apiName: "initiate-referral-pathway",
   displayName: "Initiate Referral Pathway",
-  description: "Creates a counseling referral to an external licensed practitioner via the chigiri pattern.",
+  description: "Creates a new referral pathway to an external licensed counselor under chigiri L5 governance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    referralType: reqStr(),
-    externalOrgId: reqStr(),
-    isPublicFund: reqBool(),
+    referralDestination: reqStr(),
+    referralReason: reqStr(),
+    isCompleted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -413,7 +532,7 @@ export const actionVerifySupportLine = defineCreateObjectAction({
   objectType: objSupportLine,
   apiName: "verify-support-line",
   displayName: "Verify Support Line",
-  description: "Marks a registered support line as verified in the registry.",
+  description: "Performs verification of a support line entry and updates the verified status and timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),

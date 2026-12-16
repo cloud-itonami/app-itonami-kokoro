@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChronicContinuityRecord } from './ChronicContinuityRecord.js';
 import type { ReferralPathway } from './ReferralPathway.js';
+import type { SupportLine } from './SupportLine.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +18,47 @@ import type {
 
 export namespace AcuteCrisisEscalation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'crisisType'
     | 'egressPermitted'
     | 'entityId'
     | 'escalatedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'severityLevel'
-    | 'triggerKeyword'
+    | 'isEscalated'
+    | 'ontologyVerificationState'
+    | 'reportedAt'
+    | 'repositoryAnchorId'
+    | 'resolvedAt'
+    | 'severityScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly continuityRecord: $SingleLinkAccessor<ChronicContinuityRecord>;
-    readonly referralPathways: ReferralPathway.ObjectSet;
+    readonly referrals: ReferralPathway.ObjectSet;
+    readonly supportLine: $SingleLinkAccessor<SupportLine>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrisisType'
+     */
+    readonly crisisType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +92,39 @@ export namespace AcuteCrisisEscalation {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'IsEscalated'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly isEscalated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggerKeyword'
+     *   display name: 'ReportedAt'
      */
-    readonly triggerKeyword: $PropType['string'] | undefined;
+    readonly reportedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedAt'
+     */
+    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityScore'
+     */
+    readonly severityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +167,7 @@ export interface AcuteCrisisEscalation extends $ObjectTypeDefinition {
     strictProps: AcuteCrisisEscalation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AcuteCrisisEscalation';
-    description: 'An emergency escalation event triggered by mitate G5 crisis keywords.';
+    description: 'Emergency escalation event triggered under mitate G5 crisis keyword protocol.';
     displayName: 'Acute Crisis Escalation';
     icon: {
       type: 'blueprint';
@@ -141,14 +176,14 @@ export interface AcuteCrisisEscalation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      continuityRecord: $ObjectMetadata.Link<ChronicContinuityRecord, false>;
-      referralPathways: $ObjectMetadata.Link<ReferralPathway, true>;
+      referrals: $ObjectMetadata.Link<ReferralPathway, true>;
+      supportLine: $ObjectMetadata.Link<SupportLine, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +192,21 @@ export interface AcuteCrisisEscalation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrisisType'
+       */
+      crisisType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +240,39 @@ export interface AcuteCrisisEscalation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'IsEscalated'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggerKeyword'
+       *   display name: 'ReportedAt'
        */
-      triggerKeyword: $PropertyDef<'string', 'nullable', 'single'>;
+      reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedAt'
+       */
+      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityScore'
+       */
+      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

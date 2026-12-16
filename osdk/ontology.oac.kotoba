@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.kokorosupportsubstrate.ontology
+(ontology cloud.itonami.kokoromentalhealthsupport.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kokoro")
-  (:iri-base "https://itonami.cloud/ns/kokoro-support-substrate#")
+  (:iri-base "https://itonami.cloud/ns/kokoro-mental-health-support#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :kokoro-support-substrate/PeerSupportCircle
+  (class :kokoro-mental-health-support/PeerSupportCircle
     (:extends [:kotoba/Resource])
-    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
-    (:primary-key :kokoro-support-substrate/entityId)
-    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/circleName :kokoro-support-substrate/generationSpan :kokoro-support-substrate/isActive :kokoro-support-substrate/lastMeetingAt])
-    (:invariant "A GriefSupportSession must transition through musubi TIGHT states and cannot be marked completed without passing the charter gate.")
-    (:meaning "Grief support lifecycle governance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kokoro-mental-health-support/entityId)
+    (:required [:kokoro-mental-health-support/entityId :kokoro-mental-health-support/circleName :kokoro-mental-health-support/facilitatorId :kokoro-mental-health-support/maxParticipants :kokoro-mental-health-support/isActive :kokoro-mental-health-support/lastSessionAt])
+    (:invariant "A PeerSupportCircle must have exactly one facilitatorId and maxParticipants must be a positive integer.")
+    (:meaning "governance"))
 
-  (class :kokoro-support-substrate/GriefSupportSession
+  (class :kokoro-mental-health-support/GriefSupportSession
     (:extends [:kotoba/Resource])
-    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
-    (:primary-key :kokoro-support-substrate/entityId)
-    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/sessionTitle :kokoro-support-substrate/participantCount :kokoro-support-substrate/isCompleted :kokoro-support-substrate/completedAt])
-    (:invariant "A ChronicContinuityRecord must maintain reviewIntervalDays > 0 and cannot have isOptIn set to false after any review has occurred.")
-    (:meaning "Chronic care pathway governance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kokoro-mental-health-support/entityId)
+    (:required [:kokoro-mental-health-support/entityId :kokoro-mental-health-support/sessionTitle :kokoro-mental-health-support/deceasedRelation :kokoro-mental-health-support/sessionDurationMinutes :kokoro-mental-health-support/isCompleted :kokoro-mental-health-support/scheduledAt :kokoro-mental-health-support/completedAt])
+    (:invariant "A GriefSupportSession cannot be marked isCompleted=true unless completedAt is set and scheduledAt is non-null.")
+    (:meaning "lifecycle"))
 
-  (class :kokoro-support-substrate/ChronicContinuityRecord
+  (class :kokoro-mental-health-support/ChronicContinuityRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
-    (:primary-key :kokoro-support-substrate/entityId)
-    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/carePathway :kokoro-support-substrate/reviewIntervalDays :kokoro-support-substrate/isOptIn :kokoro-support-substrate/lastReviewAt])
-    (:invariant "An AcuteCrisisEscalation with severityLevel >= 5 must have a linked ReferralPathway created within the same transaction.")
-    (:meaning "Acute crisis escalation governance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kokoro-mental-health-support/entityId)
+    (:required [:kokoro-mental-health-support/entityId :kokoro-mental-health-support/carePlanSummary :kokoro-mental-health-support/reviewFrequencyDays :kokoro-mental-health-support/isStable :kokoro-mental-health-support/lastReviewAt :kokoro-mental-health-support/nextReviewAt :kokoro-mental-health-support/riskLevel])
+    (:invariant "An AcuteCrisisEscalation with isEscalated=true must have escalatedAt set and severityScore >= 0.0.")
+    (:meaning "safety"))
 
-  (class :kokoro-support-substrate/AcuteCrisisEscalation
+  (class :kokoro-mental-health-support/AcuteCrisisEscalation
     (:extends [:kotoba/Resource])
-    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
-    (:primary-key :kokoro-support-substrate/entityId)
-    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/triggerKeyword :kokoro-support-substrate/severityLevel :kokoro-support-substrate/isResolved :kokoro-support-substrate/escalatedAt])
-    (:invariant "A ReferralPathway with isPublicFund true must reference an externalOrgId that is present in the verified SupportLine registry.")
-    (:meaning "Counseling referral governance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kokoro-mental-health-support/entityId)
+    (:required [:kokoro-mental-health-support/entityId :kokoro-mental-health-support/crisisType :kokoro-mental-health-support/severityScore :kokoro-mental-health-support/isEscalated :kokoro-mental-health-support/reportedAt :kokoro-mental-health-support/escalatedAt :kokoro-mental-health-support/resolvedAt])
+    (:invariant "A ReferralPathway with isCompleted=true must have completedAt set and followUpRequired is boolean.")
+    (:meaning "integrity"))
 
-  (class :kokoro-support-substrate/ReferralPathway
+  (class :kokoro-mental-health-support/ReferralPathway
     (:extends [:kotoba/Resource])
-    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
-    (:primary-key :kokoro-support-substrate/entityId)
-    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/referralType :kokoro-support-substrate/externalOrgId :kokoro-support-substrate/isPublicFund :kokoro-support-substrate/initiatedAt])
-    (:invariant "A SupportLine cannot be linked to a ReferralPathway unless isVerified is true.")
-    (:meaning "Support line registry governance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kokoro-mental-health-support/entityId)
+    (:required [:kokoro-mental-health-support/entityId :kokoro-mental-health-support/referralDestination :kokoro-mental-health-support/referralReason :kokoro-mental-health-support/isCompleted :kokoro-mental-health-support/initiatedAt :kokoro-mental-health-support/completedAt :kokoro-mental-health-support/followUpRequired])
+    (:invariant "A SupportLine with isVerified=true must have verifiedAt set and contactNumber is non-empty.")
+    (:meaning "verification"))
 
-  (class :kokoro-support-substrate/SupportLine
+  (class :kokoro-mental-health-support/SupportLine
     (:extends [:kotoba/Resource])
-    (:implements [:kokoro-support-substrate/DomainGovernedArtifact])
-    (:primary-key :kokoro-support-substrate/entityId)
-    (:required [:kokoro-support-substrate/entityId :kokoro-support-substrate/lineName :kokoro-support-substrate/contactNumber :kokoro-support-substrate/isVerified :kokoro-support-substrate/registeredAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kokoro-mental-health-support/entityId)
+    (:required [:kokoro-mental-health-support/entityId :kokoro-mental-health-support/lineName :kokoro-mental-health-support/contactNumber :kokoro-mental-health-support/isVerified :kokoro-mental-health-support/coverageRegion :kokoro-mental-health-support/verifiedAt :kokoro-mental-health-support/operatingHours])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A registered support line entry seeded from the registry for crisis and chronic care contact."))
+    (:meaning "Verified support line entry in the kokoro registry for crisis and chronic care contact."))
 
-  (relation :kokoro-support-substrate/circleSessions
-    (:from :kokoro-support-substrate/PeerSupportCircle)
-    (:to :kokoro-support-substrate/GriefSupportSession)
-    (:foreign-key :kokoro-support-substrate/entityId))
+  (relation :kokoro-mental-health-support/circleSessions
+    (:from :kokoro-mental-health-support/PeerSupportCircle)
+    (:to :kokoro-mental-health-support/GriefSupportSession)
+    (:foreign-key :kokoro-mental-health-support/entityId))
 
-  (relation :kokoro-support-substrate/continuityEscalations
-    (:from :kokoro-support-substrate/ChronicContinuityRecord)
-    (:to :kokoro-support-substrate/AcuteCrisisEscalation)
-    (:foreign-key :kokoro-support-substrate/entityId))
+  (relation :kokoro-mental-health-support/chronicReferral
+    (:from :kokoro-mental-health-support/ChronicContinuityRecord)
+    (:to :kokoro-mental-health-support/ReferralPathway)
+    (:foreign-key :kokoro-mental-health-support/entityId))
 
-  (relation :kokoro-support-substrate/crisisReferrals
-    (:from :kokoro-support-substrate/AcuteCrisisEscalation)
-    (:to :kokoro-support-substrate/ReferralPathway)
-    (:foreign-key :kokoro-support-substrate/entityId))
+  (relation :kokoro-mental-health-support/crisisEscalationToReferral
+    (:from :kokoro-mental-health-support/AcuteCrisisEscalation)
+    (:to :kokoro-mental-health-support/ReferralPathway)
+    (:foreign-key :kokoro-mental-health-support/entityId))
 
-  (relation :kokoro-support-substrate/pathwaySupportLines
-    (:from :kokoro-support-substrate/ReferralPathway)
-    (:to :kokoro-support-substrate/SupportLine)
-    (:foreign-key :kokoro-support-substrate/entityId))
+  (relation :kokoro-mental-health-support/supportLineForCrisis
+    (:from :kokoro-mental-health-support/SupportLine)
+    (:to :kokoro-mental-health-support/AcuteCrisisEscalation)
+    (:foreign-key :kokoro-mental-health-support/entityId))
 
-  (relation :kokoro-support-substrate/circleContinuity
-    (:from :kokoro-support-substrate/PeerSupportCircle)
-    (:to :kokoro-support-substrate/ChronicContinuityRecord)
-    (:foreign-key :kokoro-support-substrate/entityId))
+  (relation :kokoro-mental-health-support/supportLineForChronic
+    (:from :kokoro-mental-health-support/SupportLine)
+    (:to :kokoro-mental-health-support/ChronicContinuityRecord)
+    (:foreign-key :kokoro-mental-health-support/entityId))
 
-  (action :kokoro-support-substrate/open-support-circle
-    (:target :kokoro-support-substrate/PeerSupportCircle)
+  (cross-relation :kokoro-mental-health-support/kokoroMentalHealthSupportToRepositoryAnchor
+    (:from :kokoro-mental-health-support/PeerSupportCircle)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kokoro-mental-health-support/repositoryAnchorId))
+
+  (cross-relation :kokoro-mental-health-support/kokoroMentalHealthSupportToCanonicalParent
+    (:from :kokoro-mental-health-support/PeerSupportCircle)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kokoro-mental-health-support/canonicalTargetId))
+
+  (action :kokoro-mental-health-support/open-support-circle
+    (:target :kokoro-mental-health-support/PeerSupportCircle)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates and activates a new peer support circle within the kokoro substrate."))
+    (:meaning "Establishes a new peer support circle under hagukumi governance with facilitator assignment and participant capacity."))
 
-  (action :kokoro-support-substrate/complete-grief-session
-    (:target :kokoro-support-substrate/GriefSupportSession)
+  (action :kokoro-mental-health-support/complete-grief-session
+    (:target :kokoro-mental-health-support/GriefSupportSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a grief support session as completed under the musubi TIGHT protocol."))
+    (:meaning "Marks a grief support session as completed under musubi TIGHT protocol and records completion timestamp."))
 
-  (action :kokoro-support-substrate/escalate-crisis-event
-    (:target :kokoro-support-substrate/AcuteCrisisEscalation)
+  (action :kokoro-mental-health-support/escalate-crisis-event
+    (:target :kokoro-mental-health-support/AcuteCrisisEscalation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a G5 acute crisis escalation based on trigger keyword detection."))
+    (:meaning "Triggers mitate G5 emergency escalation for an acute crisis event and records escalation timestamp."))
 
-  (action :kokoro-support-substrate/initiate-referral-pathway
-    (:target :kokoro-support-substrate/ReferralPathway)
+  (action :kokoro-mental-health-support/initiate-referral-pathway
+    (:target :kokoro-mental-health-support/ReferralPathway)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a counseling referral to an external licensed practitioner via the chigiri pattern."))
+    (:meaning "Creates a new referral pathway to an external licensed counselor under chigiri L5 governance."))
 
-  (action :kokoro-support-substrate/verify-support-line
-    (:target :kokoro-support-substrate/SupportLine)
+  (action :kokoro-mental-health-support/verify-support-line
+    (:target :kokoro-mental-health-support/SupportLine)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a registered support line as verified in the registry."))
+    (:meaning "Performs verification of a support line entry and updates the verified status and timestamp."))
 
 )

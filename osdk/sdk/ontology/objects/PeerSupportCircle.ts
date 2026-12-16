@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GriefSupportSession } from './GriefSupportSession.js';
-import type { ChronicContinuityRecord } from './ChronicContinuityRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +19,35 @@ import type {
 
 export namespace PeerSupportCircle {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'circleName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generationSpan'
+    | 'facilitatorId'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastMeetingAt'
+    | 'lastSessionAt'
+    | 'maxParticipants'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly continuityRecords: ChronicContinuityRecord.ObjectSet;
-    readonly griefSessions: GriefSupportSession.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sessions: GriefSupportSession.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +81,9 @@ export namespace PeerSupportCircle {
     /**
      *   property status: active
      *
-     *   display name: 'GenerationSpan'
+     *   display name: 'FacilitatorId'
      */
-    readonly generationSpan: $PropType['integer'] | undefined;
+    readonly facilitatorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +99,27 @@ export namespace PeerSupportCircle {
     /**
      *   property status: active
      *
-     *   display name: 'LastMeetingAt'
+     *   display name: 'LastSessionAt'
      */
-    readonly lastMeetingAt: $PropType['timestamp'] | undefined;
+    readonly lastSessionAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxParticipants'
+     */
+    readonly maxParticipants: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +162,7 @@ export interface PeerSupportCircle extends $ObjectTypeDefinition {
     strictProps: PeerSupportCircle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PeerSupportCircle';
-    description: 'A community-discerned multi-generational peer support group within the kokoro substrate.';
+    description: 'Community-discerned multi-generational peer support group convened under hagukumi actor governance.';
     displayName: 'Peer Support Circle';
     icon: {
       type: 'blueprint';
@@ -141,19 +171,26 @@ export interface PeerSupportCircle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      continuityRecords: $ObjectMetadata.Link<ChronicContinuityRecord, true>;
-      griefSessions: $ObjectMetadata.Link<GriefSupportSession, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sessions: $ObjectMetadata.Link<GriefSupportSession, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +224,9 @@ export interface PeerSupportCircle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenerationSpan'
+       *   display name: 'FacilitatorId'
        */
-      generationSpan: $PropertyDef<'integer', 'nullable', 'single'>;
+      facilitatorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +242,27 @@ export interface PeerSupportCircle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastMeetingAt'
+       *   display name: 'LastSessionAt'
        */
-      lastMeetingAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSessionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxParticipants'
+       */
+      maxParticipants: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

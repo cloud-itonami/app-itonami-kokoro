@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AcuteCrisisEscalation } from './AcuteCrisisEscalation.js';
-import type { PeerSupportCircle } from './PeerSupportCircle.js';
+import type { ReferralPathway } from './ReferralPathway.js';
+import type { SupportLine } from './SupportLine.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +18,41 @@ import type {
 
 export namespace ChronicContinuityRecord {
   export type PropertyKeys =
-    | 'carePathway'
+    | 'canonicalTargetId'
+    | 'carePlanSummary'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOptIn'
+    | 'isStable'
     | 'lastReviewAt'
-    | 'reviewIntervalDays'
+    | 'nextReviewAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewFrequencyDays'
+    | 'riskLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly escalationEvents: AcuteCrisisEscalation.ObjectSet;
-    readonly supportingCircle: $SingleLinkAccessor<PeerSupportCircle>;
+    readonly referrals: ReferralPathway.ObjectSet;
+    readonly supportLine: $SingleLinkAccessor<SupportLine>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CarePathway'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carePathway: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CarePlanSummary'
+     */
+    readonly carePlanSummary: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +86,9 @@ export namespace ChronicContinuityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsOptIn'
+     *   display name: 'IsStable'
      */
-    readonly isOptIn: $PropType['boolean'] | undefined;
+    readonly isStable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +98,33 @@ export namespace ChronicContinuityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewIntervalDays'
+     *   display name: 'NextReviewAt'
      */
-    readonly reviewIntervalDays: $PropType['integer'] | undefined;
+    readonly nextReviewAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewFrequencyDays'
+     */
+    readonly reviewFrequencyDays: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskLevel'
+     */
+    readonly riskLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +167,7 @@ export interface ChronicContinuityRecord extends $ObjectTypeDefinition {
     strictProps: ChronicContinuityRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChronicContinuityRecord';
-    description: 'A longitudinal record tracking chronic mental health continuity under the iyashi cross-actor TIGHT protocol.';
+    description: 'Longitudinal chronic mental health continuity record maintained under iyashi cross-actor TIGHT governance.';
     displayName: 'Chronic Continuity Record';
     icon: {
       type: 'blueprint';
@@ -141,14 +176,14 @@ export interface ChronicContinuityRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      escalationEvents: $ObjectMetadata.Link<AcuteCrisisEscalation, true>;
-      supportingCircle: $ObjectMetadata.Link<PeerSupportCircle, false>;
+      referrals: $ObjectMetadata.Link<ReferralPathway, true>;
+      supportLine: $ObjectMetadata.Link<SupportLine, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +192,15 @@ export interface ChronicContinuityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CarePathway'
+       *   display name: 'CanonicalTargetId'
        */
-      carePathway: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CarePlanSummary'
+       */
+      carePlanSummary: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +234,9 @@ export interface ChronicContinuityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOptIn'
+       *   display name: 'IsStable'
        */
-      isOptIn: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isStable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +246,33 @@ export interface ChronicContinuityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewIntervalDays'
+       *   display name: 'NextReviewAt'
        */
-      reviewIntervalDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      nextReviewAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewFrequencyDays'
+       */
+      reviewFrequencyDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskLevel'
+       */
+      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

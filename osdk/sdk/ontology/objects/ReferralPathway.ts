@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ChronicContinuityRecord } from './ChronicContinuityRecord.js';
 import type { AcuteCrisisEscalation } from './AcuteCrisisEscalation.js';
-import type { SupportLine } from './SupportLine.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,41 @@ import type {
 
 export namespace ReferralPathway {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'externalOrgId'
+    | 'followUpRequired'
     | 'governanceStatus'
     | 'initiatedAt'
-    | 'isPublicFund'
-    | 'referralType'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'referralDestination'
+    | 'referralReason'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly escalationEvent: $SingleLinkAccessor<AcuteCrisisEscalation>;
-    readonly supportLines: SupportLine.ObjectSet;
+    readonly chronicRecord: $SingleLinkAccessor<ChronicContinuityRecord>;
+    readonly escalation: $SingleLinkAccessor<AcuteCrisisEscalation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +80,9 @@ export namespace ReferralPathway {
     /**
      *   property status: active
      *
-     *   display name: 'ExternalOrgId'
+     *   display name: 'FollowUpRequired'
      */
-    readonly externalOrgId: $PropType['string'] | undefined;
+    readonly followUpRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +98,33 @@ export namespace ReferralPathway {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublicFund'
+     *   display name: 'IsCompleted'
      */
-    readonly isPublicFund: $PropType['boolean'] | undefined;
+    readonly isCompleted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferralType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly referralType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReferralDestination'
+     */
+    readonly referralDestination: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReferralReason'
+     */
+    readonly referralReason: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +167,7 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
     strictProps: ReferralPathway.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReferralPathway';
-    description: 'A counseling referral pathway connecting to external licensed practitioners via the chigiri UPL-equivalent pattern.';
+    description: 'External licensed counselor referral pathway governed under chigiri L5 + UPL-equivalent protocol.';
     displayName: 'Referral Pathway';
     icon: {
       type: 'blueprint';
@@ -141,19 +176,31 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      escalationEvent: $ObjectMetadata.Link<AcuteCrisisEscalation, false>;
-      supportLines: $ObjectMetadata.Link<SupportLine, true>;
+      chronicRecord: $ObjectMetadata.Link<ChronicContinuityRecord, false>;
+      escalation: $ObjectMetadata.Link<AcuteCrisisEscalation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,9 +228,9 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExternalOrgId'
+       *   display name: 'FollowUpRequired'
        */
-      externalOrgId: $PropertyDef<'string', 'nullable', 'single'>;
+      followUpRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +246,33 @@ export interface ReferralPathway extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublicFund'
+       *   display name: 'IsCompleted'
        */
-      isPublicFund: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferralType'
+       *   display name: 'OntologyVerificationState'
        */
-      referralType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReferralDestination'
+       */
+      referralDestination: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReferralReason'
+       */
+      referralReason: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
