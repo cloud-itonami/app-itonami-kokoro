@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateReferralPathway {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,11 +47,11 @@ export namespace initiateReferralPathway {
       nullable: false;
       type: 'string';
     };
-    externalOrgId: {
-      displayName: 'ExternalOrgId';
+    followUpRequired: {
+      displayName: 'FollowUpRequired';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'boolean';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,16 +65,34 @@ export namespace initiateReferralPathway {
       nullable: true;
       type: 'timestamp';
     };
-    isPublicFund: {
-      displayName: 'IsPublicFund';
+    isCompleted: {
+      displayName: 'IsCompleted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    referralType: {
-      displayName: 'ReferralType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    referralDestination: {
+      displayName: 'ReferralDestination';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    referralReason: {
+      displayName: 'ReferralReason';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,9 +110,13 @@ export namespace initiateReferralPathway {
   };
 
   /**
-   * Creates a counseling referral to an external licensed practitioner via the chigiri pattern.
+   * Creates a new referral pathway to an external licensed counselor under chigiri L5 governance.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,15 +125,21 @@ export namespace initiateReferralPathway {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly externalOrgId: ActionParam.PrimitiveType<'string'>;
+    readonly followUpRequired?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly initiatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isPublicFund: ActionParam.PrimitiveType<'boolean'>;
+    readonly isCompleted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly referralType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly referralDestination: ActionParam.PrimitiveType<'string'>;
+
+    readonly referralReason: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace initiateReferralPathway {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a counseling referral to an external licensed practitioner via the chigiri pattern.
+     * Creates a new referral pathway to an external licensed counselor under chigiri L5 governance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateReferralPathway.Params,
@@ -124,28 +164,33 @@ export namespace initiateReferralPathway {
 }
 
 /**
- * Creates a counseling referral to an external licensed practitioner via the chigiri pattern.
+ * Creates a new referral pathway to an external licensed counselor under chigiri L5 governance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} externalOrgId
+ * @param {ActionParam.PrimitiveType<"boolean">} [followUpRequired]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [initiatedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} isPublicFund
- * @param {ActionParam.PrimitiveType<"string">} referralType
+ * @param {ActionParam.PrimitiveType<"boolean">} isCompleted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} referralDestination
+ * @param {ActionParam.PrimitiveType<"string">} referralReason
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiateReferralPathway extends ActionDefinition<initiateReferralPathway.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateReferralPathway';
-    description: 'Creates a counseling referral to an external licensed practitioner via the chigiri pattern.';
+    description: 'Creates a new referral pathway to an external licensed counselor under chigiri L5 governance.';
     displayName: 'Initiate Referral Pathway';
     modifiedEntities: {
       ReferralPathway: {

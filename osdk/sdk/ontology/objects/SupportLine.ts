@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReferralPathway } from './ReferralPathway.js';
+import type { AcuteCrisisEscalation } from './AcuteCrisisEscalation.js';
+import type { ChronicContinuityRecord } from './ChronicContinuityRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,7 +18,9 @@ import type {
 
 export namespace SupportLine {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'contactNumber'
+    | 'coverageRegion'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,21 +28,37 @@ export namespace SupportLine {
     | 'governanceStatus'
     | 'isVerified'
     | 'lineName'
-    | 'registeredAt'
+    | 'ontologyVerificationState'
+    | 'operatingHours'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly referralPathway: $SingleLinkAccessor<ReferralPathway>;
+    readonly continuityRecords: ChronicContinuityRecord.ObjectSet;
+    readonly escalations: AcuteCrisisEscalation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ContactNumber'
      */
     readonly contactNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRegion'
+     */
+    readonly coverageRegion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +104,21 @@ export namespace SupportLine {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperatingHours'
+     */
+    readonly operatingHours: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +131,12 @@ export namespace SupportLine {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +167,7 @@ export interface SupportLine extends $ObjectTypeDefinition {
     strictProps: SupportLine.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SupportLine';
-    description: 'A registered support line entry seeded from the registry for crisis and chronic care contact.';
+    description: 'Verified support line entry in the kokoro registry for crisis and chronic care contact.';
     displayName: 'Support Line';
     icon: {
       type: 'blueprint';
@@ -139,13 +176,14 @@ export interface SupportLine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referralPathway: $ObjectMetadata.Link<ReferralPathway, false>;
+      continuityRecords: $ObjectMetadata.Link<ChronicContinuityRecord, true>;
+      escalations: $ObjectMetadata.Link<AcuteCrisisEscalation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +192,21 @@ export interface SupportLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ContactNumber'
        */
       contactNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRegion'
+       */
+      coverageRegion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +252,21 @@ export interface SupportLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperatingHours'
+       */
+      operatingHours: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +279,12 @@ export interface SupportLine extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.SupportLine';
     status: 'ACTIVE';

@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AcuteCrisisEscalation,
   ChronicContinuityRecord,
+  RepositoryAnchor,
   GriefSupportSession,
+  SekaiShushuDomain,
   PeerSupportCircle,
   ReferralPathway,
   SupportLine,

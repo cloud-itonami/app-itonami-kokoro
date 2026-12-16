@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifySupportLine {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     contactNumber: {
       displayName: 'ContactNumber';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    coverageRegion: {
+      displayName: 'CoverageRegion';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -59,11 +71,23 @@ export namespace verifySupportLine {
       nullable: false;
       type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    operatingHours: {
+      displayName: 'OperatingHours';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,13 +101,23 @@ export namespace verifySupportLine {
       nullable: false;
       type: 'string';
     };
+    verifiedAt: {
+      displayName: 'VerifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
   };
 
   /**
-   * Marks a registered support line as verified in the registry.
+   * Performs verification of a support line entry and updates the verified status and timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly contactNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly coverageRegion?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,17 +133,23 @@ export namespace verifySupportLine {
 
     readonly lineName: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly operatingHours?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a registered support line as verified in the registry.
+     * Performs verification of a support line entry and updates the verified status and timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifySupportLine.Params,
@@ -124,13 +164,15 @@ export namespace verifySupportLine {
 }
 
 /**
- * Marks a registered support line as verified in the registry.
+ * Performs verification of a support line entry and updates the verified status and timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} contactNumber
+ * @param {ActionParam.PrimitiveType<"string">} [coverageRegion]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -138,14 +180,17 @@ export namespace verifySupportLine {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isVerified
  * @param {ActionParam.PrimitiveType<"string">} lineName
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [operatingHours]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} [verifiedAt]
  */
 export interface verifySupportLine extends ActionDefinition<verifySupportLine.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifySupportLine';
-    description: 'Marks a registered support line as verified in the registry.';
+    description: 'Performs verification of a support line entry and updates the verified status and timestamp.';
     displayName: 'Verify Support Line';
     modifiedEntities: {
       SupportLine: {

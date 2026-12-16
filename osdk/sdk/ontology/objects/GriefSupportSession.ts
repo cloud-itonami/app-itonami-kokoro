@@ -17,23 +17,34 @@ import type {
 
 export namespace GriefSupportSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
+    | 'deceasedRelation'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isCompleted'
-    | 'participantCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scheduledAt'
+    | 'sessionDurationMinutes'
     | 'sessionTitle'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostingCircle: $SingleLinkAccessor<PeerSupportCircle>;
+    readonly circle: $SingleLinkAccessor<PeerSupportCircle>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,6 +57,12 @@ export namespace GriefSupportSession {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeceasedRelation'
+     */
+    readonly deceasedRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +96,27 @@ export namespace GriefSupportSession {
     /**
      *   property status: active
      *
-     *   display name: 'ParticipantCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly participantCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduledAt'
+     */
+    readonly scheduledAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionDurationMinutes'
+     */
+    readonly sessionDurationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface GriefSupportSession extends $ObjectTypeDefinition {
     strictProps: GriefSupportSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GriefSupportSession';
-    description: 'A post-funeral grief support session governed by the musubi TIGHT protocol.';
+    description: 'Post-funeral grief support session governed under musubi TIGHT actor protocol.';
     displayName: 'Grief Support Session';
     icon: {
       type: 'blueprint';
@@ -139,18 +174,24 @@ export interface GriefSupportSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostingCircle: $ObjectMetadata.Link<PeerSupportCircle, false>;
+      circle: $ObjectMetadata.Link<PeerSupportCircle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,6 +204,12 @@ export interface GriefSupportSession extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeceasedRelation'
+       */
+      deceasedRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +243,27 @@ export interface GriefSupportSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ParticipantCount'
+       *   display name: 'OntologyVerificationState'
        */
-      participantCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduledAt'
+       */
+      scheduledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionDurationMinutes'
+       */
+      sessionDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

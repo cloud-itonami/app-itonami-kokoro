@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeGriefSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace completeGriefSession {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    deceasedRelation: {
+      displayName: 'DeceasedRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -50,11 +62,29 @@ export namespace completeGriefSession {
     isCompleted: {
       displayName: 'IsCompleted';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    participantCount: {
-      displayName: 'ParticipantCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scheduledAt: {
+      displayName: 'ScheduledAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    sessionDurationMinutes: {
+      displayName: 'SessionDurationMinutes';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -80,12 +110,16 @@ export namespace completeGriefSession {
   };
 
   /**
-   * Marks a grief support session as completed under the musubi TIGHT protocol.
+   * Marks a grief support session as completed under musubi TIGHT protocol and records completion timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deceasedRelation: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,9 +129,15 @@ export namespace completeGriefSession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompleted: ActionParam.PrimitiveType<'boolean'>;
+    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly participantCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scheduledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly sessionDurationMinutes: ActionParam.PrimitiveType<'integer'>;
 
     readonly sessionTitle: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +149,7 @@ export namespace completeGriefSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a grief support session as completed under the musubi TIGHT protocol.
+     * Marks a grief support session as completed under musubi TIGHT protocol and records completion timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeGriefSession.Params,
@@ -124,20 +164,25 @@ export namespace completeGriefSession {
 }
 
 /**
- * Marks a grief support session as completed under the musubi TIGHT protocol.
+ * Marks a grief support session as completed under musubi TIGHT protocol and records completion timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} deceasedRelation
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCompleted
- * @param {ActionParam.PrimitiveType<"integer">} participantCount
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledAt]
+ * @param {ActionParam.PrimitiveType<"integer">} sessionDurationMinutes
  * @param {ActionParam.PrimitiveType<"string">} sessionTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +190,7 @@ export namespace completeGriefSession {
 export interface completeGriefSession extends ActionDefinition<completeGriefSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeGriefSession';
-    description: 'Marks a grief support session as completed under the musubi TIGHT protocol.';
+    description: 'Marks a grief support session as completed under musubi TIGHT protocol and records completion timestamp.';
     displayName: 'Complete Grief Session';
     modifiedEntities: {
       GriefSupportSession: {
